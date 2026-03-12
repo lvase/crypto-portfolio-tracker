@@ -1,0 +1,362 @@
+@model IEnumerable<CryptoPortfolioTracker.Domain.Entities.Transaction>
+
+@{
+    ViewData["Title"] = "Transactions";
+    Layout = null;
+    var portfolioId = ViewData["PortfolioId"];
+    var portfolioName = ViewData["PortfolioName"];
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Crypto Portfolio Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #02040a;
+            color: #f5f5f5;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar-dark {
+            background-color: #060814 !important;
+            border-bottom: 1px solid #20263a;
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: #6c757d !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffffff !important;
+        }
+
+        .navbar-nav .nav-link.active {
+            color: #ffffff !important;
+        }
+
+        .page-header {
+            padding: 2rem 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #f5f5f5;
+            margin: 0;
+        }
+
+        .btn-create {
+            background-color: #4c6fff;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.625rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-create:hover {
+            background-color: #3d5ce6;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .container-area {
+            padding: 1.5rem;
+            background-color: #060814;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .transactions-table {
+            background-color: #0d1117;
+            border: 1px solid #20263a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table {
+            margin-bottom: 0;
+            color: #f5f5f5;
+        }
+
+        .table thead {
+            background-color: #060814;
+            border-bottom: 1px solid #20263a;
+        }
+
+        .table th {
+            color: #6c757d;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 1rem;
+            border: none;
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid #20263a;
+        }
+
+        .table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .transaction-type-buy {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .transaction-type-sell {
+            background-color: rgba(255, 68, 68, 0.1);
+            color: #ff4444;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .btn-action {
+            background-color: transparent;
+            border: 1px solid #20263a;
+            color: #6c757d;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-action:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: #ffffff;
+            color: #ffffff;
+        }
+
+        .btn-delete {
+            color: #ff4444;
+            border-color: rgba(255, 68, 68, 0.3);
+        }
+
+        .btn-delete:hover {
+            background-color: rgba(255, 68, 68, 0.1);
+            border-color: #ff4444;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f5f5f5;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state-text {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert {
+            border-radius: 8px;
+            border: 1px solid;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background-color: rgba(40, 167, 69, 0.1);
+            border-color: #28a745;
+            color: #28a745;
+        }
+
+        .breadcrumb-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: #6c757d;
+            font-size: 0.875rem;
+        }
+
+        .breadcrumb-nav a {
+            color: #4c6fff;
+            text-decoration: none;
+        }
+
+        .breadcrumb-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .form-inline-delete {
+            display: inline;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Crypto Portfolio Tracker</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="CryptoAsset" asp-action="Index">Crypto Assets</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Portfolio" asp-action="Index">My Portfolios</a>
+                        </li>
+                        <partial name="_LoginPartial"/>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid px-4 py-4">
+        <div class="breadcrumb-nav">
+            <a asp-controller="Portfolio" asp-action="Index">My Portfolios</a>
+            <span>/</span>
+            <a asp-controller="Portfolio" asp-action="Details" asp-route-id="@portfolioId">@portfolioName</a>
+            <span>/</span>
+            <span>Transactions</span>
+        </div>
+
+        <div class="page-header">
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span style="font-size: 2rem;">💱</span>
+                    <h1 class="page-title mb-0">Transactions</h1>
+                </div>
+            </div>
+            <div>
+                <a asp-controller="Transaction" asp-action="Create" asp-route-portfolioId="@portfolioId" class="btn-create">
+                    <span>➕</span>
+                    <span>New Transaction</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="container-area">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success" role="alert">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="transactions-table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Cryptocurrency</th>
+                                <th>Quantity</th>
+                                <th>Price Per Unit</th>
+                                <th>Total Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var transaction in Model.OrderByDescending(t => t.Timestamp))
+                            {
+                                <tr>
+                                    <td>
+                                        @if (transaction.TransactionType == CryptoPortfolioTracker.Domain.Entities.TransactionType.Buy)
+                                        {
+                                            <span class="transaction-type-buy">🟢 Buy</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="transaction-type-sell">🔴 Sell</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @(transaction.CryptoAsset?.Symbol ?? "N/A")
+                                    </td>
+                                    <td>
+                                        @(transaction.Quantity % 1m == 0 ? transaction.Quantity.ToString("0") : transaction.Quantity.ToString("0.########"))
+                                    </td>
+                                    <td>$@transaction.PriceAtTransaction.ToString("F2")</td>
+                                    <td>
+                                        <strong>$@transaction.TotalAmount.ToString("F2")</strong>
+                                    </td>
+                                    <td>@transaction.Timestamp.ToString("MMM dd, yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        💱
+                    </div>
+                    <h2 class="empty-state-title">No transactions yet</h2>
+                    <p class="empty-state-text">Start tracking your crypto investments by creating your first transaction</p>
+                    <a asp-controller="Transaction" asp-action="Create" asp-route-portfolioId="@portfolioId" class="btn-create">
+                        <span>➕</span>
+                        <span>Create Transaction</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

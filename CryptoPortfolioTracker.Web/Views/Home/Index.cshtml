@@ -1,0 +1,505 @@
+﻿﻿@{
+    ViewData["Title"] = "Crypto Portfolio Tracker";
+    Layout = null;
+    var mostExpensiveAsset = ViewData["MostExpensiveAsset"] as CryptoPortfolioTracker.Domain.DTO.CoinMarketCryptoAssetDto;
+    var chartData = ViewData["ChartData"] as dynamic;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #02040a;
+            color: #f5f5f5;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar-dark {
+            background-color: #060814 !important;
+            border-bottom: 1px solid #20263a;
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: #6c757d !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffffff !important;
+        }
+
+        .hero-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1rem;
+        }
+
+        .hero-container {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .hero-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #6c757d;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary-home {
+            background-color: #4c6fff;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary-home:hover {
+            background-color: #3d5ce6;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(76, 111, 255, 0.3);
+        }
+
+        .btn-secondary-home {
+            background-color: transparent;
+            color: #f5f5f5;
+            border: 2px solid #20263a;
+            border-radius: 8px;
+            padding: 0.75rem 1.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .btn-secondary-home:hover {
+            border-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .market-card {
+            background-color: #060814;
+            border: 1px solid #20263a;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .market-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .market-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .market-subtitle {
+            color: #6c757d;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .asset-icon {
+            font-size: 3rem;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+        }
+
+        .price-info {
+            flex: 1;
+        }
+
+        .asset-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f5f5f5;
+        }
+
+        .asset-symbol {
+            color: #6c757d;
+            font-size: 0.875rem;
+        }
+
+        .price-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f5f5f5;
+            margin-top: 0.5rem;
+        }
+
+        .chart-container {
+            background-color: #0d1117;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            width: 100%;
+            height: 400px;
+        }
+
+        .chart-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #f5f5f5;
+        }
+
+        #performanceChart {
+            max-height: 300px;
+        }
+
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .performance-stat {
+            background-color: #0d1117;
+            border: 1px solid #20263a;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-period {
+            color: #6c757d;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .stat-value.positive {
+            color: #28a745;
+        }
+
+        .stat-value.negative {
+            color: #ff4444;
+        }
+
+        .change-icon {
+            font-size: 0.875rem;
+        }
+
+        @@media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-primary-home,
+            .btn-secondary-home {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"> Crypto Portfolio Tracker</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Portfolio" asp-action="Index">My Portfolios</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="CryptoAsset" asp-action="Index">Crypto Assets</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Balance" asp-action="History"> Manage Balance</a>
+                            </li>
+                            <partial name="_LoginPartial"/>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Register</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="hero-section">
+        <div class="hero-container">
+            <div class="hero-header">
+                @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    <h1 class="hero-title">Welcome Back!</h1>
+                    <p class="hero-subtitle">Manage and track your crypto portfolio</p>
+                    <div class="cta-buttons">
+                        <a asp-area="" asp-controller="Portfolio" asp-action="Index" class="btn-primary-home">My Portfolios</a>
+                        <a asp-area="" asp-controller="CryptoAsset" asp-action="Index" class="btn-secondary-home">View Assets</a>
+                    </div>
+                }
+                else
+                {
+                    <h1 class="hero-title">Track Your Crypto Portfolio</h1>
+                    <p class="hero-subtitle">Manage your cryptocurrency investments with ease</p>
+                    <div class="cta-buttons">
+                        <a asp-area="Identity" asp-page="/Account/Login" class="btn-primary-home">Login</a>
+                        <a asp-area="Identity" asp-page="/Account/Register" class="btn-secondary-home">Create Account</a>
+                    </div>
+                }
+            </div>
+
+            @if (mostExpensiveAsset != null && chartData != null)
+            {
+                <div class="market-card">
+                    <div class="market-header">
+                        <div>
+                            <div class="market-title">Market Overview</div>
+                            <div class="market-subtitle">Most Valuable Asset</div>
+                        </div>
+                    </div>
+
+                    <div class="price-section">
+                        <div class="asset-icon"></div>
+                        <div class="price-info">
+                            <div class="asset-name">@mostExpensiveAsset.Name</div>
+                            <div class="asset-symbol">@mostExpensiveAsset.Symbol</div>
+                            <div class="price-value">$@mostExpensiveAsset.Quote.USD.Price.ToString("F2")</div>
+                        </div>
+                    </div>
+
+                    <div class="performance-grid">
+                        <div class="performance-stat">
+                            <div class="stat-period">1h</div>
+                            <div class="stat-value @(mostExpensiveAsset.Quote.USD.PercentChangeLastHour >= 0 ? "positive" : "negative")">
+                                <span class="change-icon">@(mostExpensiveAsset.Quote.USD.PercentChangeLastHour >= 0 ? "📈" : "📉")</span>
+                                @mostExpensiveAsset.Quote.USD.PercentChangeLastHour.ToString("F2")%
+                            </div>
+                        </div>
+                        <div class="performance-stat">
+                            <div class="stat-period">24h</div>
+                            <div class="stat-value @(mostExpensiveAsset.Quote.USD.PercentChange >= 0 ? "positive" : "negative")">
+                                <span class="change-icon">@(mostExpensiveAsset.Quote.USD.PercentChange >= 0 ? "📈" : "📉")</span>
+                                @mostExpensiveAsset.Quote.USD.PercentChange.ToString("F2")%
+                            </div>
+                        </div>
+                        <div class="performance-stat">
+                            <div class="stat-period">7d</div>
+                            <div class="stat-value @(mostExpensiveAsset.Quote.USD.PercentChangeLastWeek >= 0 ? "positive" : "negative")">
+                                <span class="change-icon">@(mostExpensiveAsset.Quote.USD.PercentChangeLastWeek >= 0 ? "📈" : "📉")</span>
+                                @mostExpensiveAsset.Quote.USD.PercentChangeLastWeek.ToString("F2")%
+                            </div>
+                        </div>
+                        <div class="performance-stat">
+                            <div class="stat-period">30d</div>
+                            <div class="stat-value @(mostExpensiveAsset.Quote.USD.PercentChangeLastMonth >= 0 ? "positive" : "negative")">
+                                <span class="change-icon">@(mostExpensiveAsset.Quote.USD.PercentChangeLastMonth >= 0 ? "📈" : "📉")</span>
+                                @mostExpensiveAsset.Quote.USD.PercentChangeLastMonth.ToString("F2")%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background-color: #0d1117; border-radius: 12px; padding: 2rem; margin-top: 2rem;">
+                        <div class="chart-title"> Performance Chart</div>
+                        <div style="position: relative; width: 100%; height: 350px;">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            @if (chartData != null)
+            {
+                <text>
+                try {
+                    const ctx = document.getElementById('performanceChart');
+                    if (!ctx) {
+                        console.error('Canvas element not found');
+                        return;
+                    }
+
+                    const periodsData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(((dynamic)chartData).periods));
+                    const changesData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(((dynamic)chartData).changes));
+
+                    console.log('Chart Data:', { labels: periodsData, data: changesData });
+
+                    const chart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: periodsData,
+                            datasets: [{
+                                label: 'Price Change (%)',
+                                data: changesData,
+                                borderColor: '#4c6fff',
+                                backgroundColor: 'rgba(76, 111, 255, 0.1)',
+                                borderWidth: 3,
+                                tension: 0.4,
+                                fill: true,
+                                pointBackgroundColor: '#4c6fff',
+                                pointBorderColor: '#ffffff',
+                                pointBorderWidth: 2,
+                                pointRadius: 6,
+                                pointHoverRadius: 8,
+                                segment: {
+                                    borderColor: ctx => ctx.p0DataIndex === undefined ? '#4c6fff' : '#4c6fff'
+                                }
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            interaction: {
+                                mode: 'index',
+                                intersect: false,
+                            },
+                            plugins: {
+                                legend: {
+                                    display: true,
+                                    labels: {
+                                        color: '#6c757d',
+                                        font: {
+                                            size: 12
+                                        }
+                                    }
+                                },
+                                filler: {
+                                    propagate: true
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        color: '#6c757d',
+                                        font: {
+                                            size: 11
+                                        },
+                                        callback: function(value) {
+                                            return value.toFixed(1) + '%';
+                                        }
+                                    },
+                                    grid: {
+                                        color: '#20263a',
+                                        drawBorder: false
+                                    }
+                                },
+                                x: {
+                                    ticks: {
+                                        color: '#6c757d',
+                                        font: {
+                                            size: 11
+                                        }
+                                    },
+                                    grid: {
+                                        color: '#20263a',
+                                        drawBorder: false
+                                    }
+                                }
+                            }
+                        }
+                    });
+
+                    console.log('Chart initialized successfully');
+                } catch (error) {
+                    console.error('Error initializing chart:', error);
+                }
+                </text>
+            }
+        });
+    </script>
+</body>
+</html>
+

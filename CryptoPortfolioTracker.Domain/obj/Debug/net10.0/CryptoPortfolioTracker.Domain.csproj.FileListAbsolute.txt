@@ -1,0 +1,12 @@
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/bin/Debug/net10.0/CryptoPortfolioTracker.Domain.deps.json
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/bin/Debug/net10.0/CryptoPortfolioTracker.Domain.dll
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/bin/Debug/net10.0/CryptoPortfolioTracker.Domain.pdb
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/obj/Debug/net10.0/CryptoPortfolioTracker.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/obj/Debug/net10.0/CryptoPortfolioTracker.Domain.AssemblyInfoInputs.cache
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/obj/Debug/net10.0/CryptoPortfolioTracker.Domain.AssemblyInfo.cs
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/obj/Debug/net10.0/CryptoPortfolioTracker.Domain.csproj.CoreCompileInputs.cache
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/obj/Debug/net10.0/CryptoPortfolioTracker.Domain.dll
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/obj/Debug/net10.0/refint/CryptoPortfolioTracker.Domain.dll
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/obj/Debug/net10.0/CryptoPortfolioTracker.Domain.pdb
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/obj/Debug/net10.0/ref/CryptoPortfolioTracker.Domain.dll
+/Users/vaselazarev/Desktop/college/3rd year/Integrated Systems/My Crypto Project/CryptoPortfolioTracker/CryptoPortfolioTracker.Domain/obj/Debug/net10.0/CryptoPortfolioTracker.Domain.csproj.AssemblyReference.cache

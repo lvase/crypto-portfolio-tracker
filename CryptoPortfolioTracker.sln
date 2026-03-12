@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoPortfolioTracker.Domain", "CryptoPortfolioTracker.Domain\CryptoPortfolioTracker.Domain.csproj", "{A30A9431-9643-48FE-A86C-52329F436340}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoPortfolioTracker.Service", "CryptoPortfolioTracker.Service\CryptoPortfolioTracker.Service.csproj", "{E2A1D06C-6785-4D3F-9FA9-32B5CD7FD438}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoPortfolioTracker.Repository", "CryptoPortfolioTracker.Repository\CryptoPortfolioTracker.Repository.csproj", "{1EE84142-62BA-43FE-934D-4539B11BE35C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CryptoPortfolioTracker.Web", "CryptoPortfolioTracker.Web\CryptoPortfolioTracker.Web.csproj", "{066AC912-B88C-48A6-B62F-B473B6125D30}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A30A9431-9643-48FE-A86C-52329F436340}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A30A9431-9643-48FE-A86C-52329F436340}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A30A9431-9643-48FE-A86C-52329F436340}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A30A9431-9643-48FE-A86C-52329F436340}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E2A1D06C-6785-4D3F-9FA9-32B5CD7FD438}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E2A1D06C-6785-4D3F-9FA9-32B5CD7FD438}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E2A1D06C-6785-4D3F-9FA9-32B5CD7FD438}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E2A1D06C-6785-4D3F-9FA9-32B5CD7FD438}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1EE84142-62BA-43FE-934D-4539B11BE35C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EE84142-62BA-43FE-934D-4539B11BE35C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EE84142-62BA-43FE-934D-4539B11BE35C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EE84142-62BA-43FE-934D-4539B11BE35C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{066AC912-B88C-48A6-B62F-B473B6125D30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{066AC912-B88C-48A6-B62F-B473B6125D30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{066AC912-B88C-48A6-B62F-B473B6125D30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{066AC912-B88C-48A6-B62F-B473B6125D30}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
