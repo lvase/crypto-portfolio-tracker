@@ -1,0 +1,15 @@
+# Build artifacts
+**/bin/
+**/obj/
+
+# User/IDE files
+*.user
+*.suo
+*.DotSettings.user
+.vs/
+.idea/
+
+# Local development secrets/config
+**/appsettings.Development.json
+**/.env
+**/.env.*
