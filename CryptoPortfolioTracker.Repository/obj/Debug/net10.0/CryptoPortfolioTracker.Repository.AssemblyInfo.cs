@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CryptoPortfolioTracker.Repository")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+80298d8237b79e4f97a24ecc88f0fc37bdd3436f")]
 [assembly: System.Reflection.AssemblyProductAttribute("CryptoPortfolioTracker.Repository")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CryptoPortfolioTracker.Repository")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
