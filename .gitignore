@@ -13,3 +13,5 @@
 **/appsettings.Development.json
 **/.env
 **/.env.*
+**/appsettings.json
+!CryptoPortfolioTracker.Web/appsettings.json
